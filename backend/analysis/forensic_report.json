@@ -1,0 +1,28 @@
+{
+    "summary": {
+        "severity_level": "HIGH",
+        "severity_score": 60
+    },
+    "reasons": [
+        "Suspicious process executed",
+        "External connection detected"
+    ],
+    "explanation": "Severity is HIGH.\nReasons:\n- Suspicious process executed\n- External connection detected\n",
+    "attack_timeline": [
+        {
+            "timestamp": "10:00",
+            "event_type": "admin_login",
+            "phase": "Initial Access"
+        },
+        {
+            "timestamp": "10:05",
+            "event_type": "suspicious_process",
+            "phase": "Execution"
+        },
+        {
+            "timestamp": "10:10",
+            "event_type": "external_connection",
+            "phase": "Command and Control"
+        }
+    ]
+}
