@@ -1,0 +1,17 @@
+[
+  {
+    "timestamp": "2026-01-25 10:00",
+    "event_type": "admin_login",
+    "source": "system"
+  },
+  {
+    "timestamp": "2026-01-25 10:05",
+    "event_type": "suspicious_process",
+    "source": "endpoint"
+  },
+  {
+    "timestamp": "2026-01-25 10:10",
+    "event_type": "external_connection",
+    "source": "network"
+  }
+]

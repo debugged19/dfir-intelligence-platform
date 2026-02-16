@@ -9,7 +9,7 @@ from PyQt5.QtWidgets import (
     QFileDialog
 )
 
-from backend.server import BackendServer
+from backend.server import BackendServer, get_case_events
 
 
 class MainWindow(QMainWindow):
@@ -48,3 +48,17 @@ class MainWindow(QMainWindow):
             self.status_label.setText(f"Loaded {len(files)} file(s)")
         else:
             self.status_label.setText("No files selected")
+
+class BackendServer:
+
+    @staticmethod
+    def create_case(case_id):
+        return create_case(case_id)
+
+    @staticmethod
+    def ingest_logs(case_id, file_path):
+        ingest_logs(case_id, file_path)
+
+    @staticmethod
+    def get_case_events(case_id):
+        return get_case_events(case_id)

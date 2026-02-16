@@ -1,8 +1,10 @@
 # utils/logger.py
-
 import logging
 
 def get_logger():
+    """
+    Returns a centralized logger for the DFIR platform.
+    """
     logger = logging.getLogger("DFIR")
     logger.setLevel(logging.INFO)
 

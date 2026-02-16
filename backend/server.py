@@ -1,19 +1,38 @@
-# backend/server.py
+import os
+import sqlite3
+from backend.timeline.timeline_builder import TimelineBuilder
+from utils.load_logs import load_logs_from_file
 
-from utils.logger import get_logger
+DB_PATH = "dfir.db"
 
-class BackendServer:
-    def __init__(self):
-        self.logger = get_logger()
-        self.logger.info("Backend server initialized")
 
-    def ingest_logs(self, file_paths):
-        """
-        Receives log file paths from UI.
-        Later this will call parsers & timeline builder.
-        """
-        for path in file_paths:
-            self.logger.info(f"Ingesting log file: {path}")
+def create_case(case_id):
+    os.makedirs(f"cases/{case_id}/evidence", exist_ok=True)
+    return case_id
 
-        # Placeholder return
-        return True
+
+def ingest_logs(case_id, file_path):
+    events = load_logs_from_file(file_path)
+
+    conn = sqlite3.connect(DB_PATH)
+    c = conn.cursor()
+
+    for e in events:
+        c.execute("""
+        INSERT INTO events (case_id, timestamp, event_type, source, details)
+        VALUES (?, ?, ?, ?, ?)
+        """, (
+            case_id,
+            e.get("timestamp"),
+            e.get("event_type"),
+            e.get("source"),
+            str(e.get("details", ""))
+        ))
+
+    conn.commit()
+    conn.close()
+
+
+def get_case_events(case_id):
+    tb = TimelineBuilder()
+    return tb.build_timeline(case_id)
